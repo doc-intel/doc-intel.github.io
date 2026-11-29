@@ -57,25 +57,25 @@ DOMAIN_OF = _domain_map()
 SEO = {
     "index.html": {
         "fr": ("Enterprise Document Intelligence : le RAG sur de vrais documents",
-               "Construire le RAG d'entreprise brique par brique, d'un PDF a l'echelle du corpus. Articles, apps et etudes de cas sur documents publics."),
+               "Construire le RAG d'entreprise brique par brique, d'un PDF à l'échelle du corpus. Articles, apps et études de cas sur des documents publics."),
         "en": ("Enterprise Document Intelligence: RAG on real documents",
                "Build enterprise RAG brick by brick, from a single PDF to corpus scale. Articles, apps and real case studies on public documents."),
     },
     "articles.html": {
         "fr": ("Articles RAG, Volume 1 - Enterprise Document Intelligence",
-               "Toute la serie, brique par brique. Parsing de la question et retrieval : les articles publies, chacun vers l'article complet."),
+               "Tous les articles de la série sur le RAG d'entreprise : parsing des PDF, parsing de la question, retrieval, génération, chunking, embeddings, rerankers."),
         "en": ("RAG articles, Volume 1 - Enterprise Document Intelligence",
-               "The whole series, brick by brick. Question parsing and retrieval: the published articles, each linking to the full piece."),
+               "Every article of the enterprise RAG series: PDF parsing, question parsing, retrieval, generation, chunking, embeddings and rerankers, each with its link."),
     },
     "apps.html": {
         "fr": ("Apps - Enterprise Document Intelligence",
-               "Le moteur de RAG documentaire dans de vraies interfaces : une app bureau Electron qui indexe un dossier et repond, et des demos web ShipAI."),
+               "Le moteur de RAG documentaire dans de vraies interfaces : une app de bureau qui indexe un dossier et répond, et des démos web."),
         "en": ("Apps - Enterprise Document Intelligence",
                "The document-intelligence engine in real interfaces: an Electron desktop app that indexes a folder and answers, and ShipAI web demos."),
     },
     "cas/index.html": {
-        "fr": ("Etudes de cas - Enterprise Document Intelligence",
-               "La methode RAG sur des cas reels : comparaison de contrats, extraction, recherche agentique, diff de versions, ETL. Documents publics."),
+        "fr": ("Études de cas - Enterprise Document Intelligence",
+               "La méthode RAG sur des cas réels : comparaison de contrats, extraction, recherche agentique, diff de versions, ETL. Sur des documents publics."),
         "en": ("Case studies - Enterprise Document Intelligence",
                "The RAG method on real cases: contract comparison, extraction, agentic search, version diffing, ETL. Public documents."),
     },
@@ -309,20 +309,36 @@ def build_root():
     write(ROOT / "index.html", html)
 
 
+def _lastmod(path):
+    """Date of the last commit that touched a generated page (or its source), for the sitemap's <lastmod>."""
+    import subprocess
+    r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)], cwd=ROOT,
+                       capture_output=True, text=True)
+    return r.stdout.strip() or None
+
+
 def build_sitemap():
-    urls = []
+    # (url, file whose history dates it)
+    pages = []
     for rel in TOP:
         for lang in ("fr", "en"):
-            urls.append(BASE + canonical_path(rel, lang))
+            pages.append((BASE + canonical_path(rel, lang), SRC / rel))
     for lang in ("fr", "en"):
-        urls.append(BASE + canonical_path("cas/index.html", lang))
+        pages.append((BASE + canonical_path("cas/index.html", lang), SRC / "cas" / "index.html"))
         for name in CASES[lang]:
-            urls.append(BASE + "/%s/cas/%s.html" % (lang, name))
-    body = "\n".join('  <url><loc>%s</loc></url>' % u for u in urls)
+            pages.append((BASE + "/%s/cas/%s.html" % (lang, name), SRC / "cas" / ("%s.html" % name)))
+    # the advent calendar, published by its own tool into advent/
+    if (ROOT / "advent" / "index.html").exists():
+        pages.append((BASE + "/advent/", ROOT / "advent" / "index.html"))
+    lignes = []
+    for url, src in pages:
+        d = _lastmod(src)
+        lignes.append('  <url><loc>%s</loc>%s</url>' % (url, "<lastmod>%s</lastmod>" % d if d else ""))
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-           + body + "\n</urlset>\n")
+           + "\n".join(lignes) + "\n</urlset>\n")
     write(ROOT / "sitemap.xml", xml)
+    # drafts/ stays open: Medium fetches the story images from drafts/medium/<stem>/img when a story is pasted
     write(ROOT / "robots.txt",
           "User-agent: *\nAllow: /\nDisallow: /_src/\n\nSitemap: %s/sitemap.xml\n" % BASE)
 
