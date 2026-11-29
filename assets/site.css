@@ -3,7 +3,7 @@
    Fraunces for titles, Space Grotesk for text, JetBrains Mono for labels; paper and
    night ink; square corners, hairline rules, no glow. Tokens first, then the
    original components, then the "design layer" at the end that sets type and shape. */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+/* fonts: linked from each page's head by build.py, not @import (found late, text redrawn) */
 :root{
   color-scheme:light;
   --ink:#141a33; --ink2:#2a3150; --muted:#5b6078; --line:#dcd7ca; --bg:#f7f4ec; --soft:#efebe0;
@@ -83,6 +83,14 @@ header.top.scrolled{border-color:var(--line);background:var(--header-scrolled)}
            width:28px;height:28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
            font-size:13.5px;line-height:1;opacity:.55;transition:.15s;padding:0}
 .theme-tog:hover{opacity:1;color:var(--ink);background:var(--chip-bg)}
+/* both glyphs are in the page; the theme picks one, so nothing is rewritten after load */
+.theme-tog .to-light{display:none}
+:root[data-theme="dark"] .theme-tog .to-light{display:inline}
+:root[data-theme="dark"] .theme-tog .to-dark{display:none}
+/* from page to page the header stays still: the browser carries it over and fades the rest */
+@view-transition{navigation:auto}
+header.top{view-transition-name:site-top}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.12s}
 /* mobile menu button (injected by site.js) */
 .menu-btn{display:none;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:9px;cursor:pointer;color:var(--ink);padding:0}
 .menu-btn svg{width:18px;height:18px}

@@ -20,6 +20,15 @@ SRC = ROOT / "_src"
 BASE = "https://doc-intel.github.io"
 # Google Analytics: the ID lives in assets/mesure.js only; every page loads it (absolute path, any depth).
 MESURE = '<script src="/assets/mesure.js" defer></script>'
+# Fonts from the head (not an @import inside site.css, found late), and the next page fetched when a link is
+# hovered, so a click shows a page already there.
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;'
+         '0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500;700&'
+         'family=Space+Grotesk:wght@400;500;600;700&display=swap">')
+PREFETCH = ('<script type="speculationrules">{"prefetch":[{"source":"document","where":{"href_matches":"/*"},'
+            '"eagerness":"moderate"}]}</script>')
 OG_IMAGE = BASE + "/assets/img/electron/electron-pipeline.png"
 
 TOP = ["index.html", "articles.html", "apps.html"]
@@ -84,13 +93,26 @@ def monolingual(html: str, lang: str) -> str:
     return html
 
 
+# The right side of the header, written in the page rather than added by site.js after load:
+# a header built late redraws and shifts on every click (the author, 29-11). site.js only wires it.
+KOFI_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/>'
+            '<path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c-.6.8.6 1.7 0 2.5M12 3.5c-.6.8.6 1.7 0 2.5"/></svg>')
+MENU_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
+            '<path d="M4 7h16M4 12h16M4 17h16"/></svg>')
+
+
 def toggle_html(lang: str, fr_href: str, en_href: str) -> str:
     fr_cls = ' class="active"' if lang == "fr" else ""
     en_cls = ' class="active"' if lang == "en" else ""
-    return ('<div class="lang" role="group" aria-label="language">\n'
+    return ('<a class="nav-kofi" href="https://ko-fi.com/angelashi" title="Ko-fi">' + KOFI_SVG + '<span>Ko-fi</span></a>\n'
+            '    <button type="button" class="theme-tog" aria-label="Theme"><span class="to-dark">☾</span>'
+            '<span class="to-light">☀</span></button>\n'
+            '    <div class="lang" role="group" aria-label="language">\n'
             '      <a href="' + fr_href + '"' + fr_cls + '>FR</a>\n'
             '      <a href="' + en_href + '"' + en_cls + '>EN</a>\n'
-            '    </div>')
+            '    </div>\n'
+            '    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false">' + MENU_SVG + '</button>')
 
 
 TOGGLE_RE = re.compile(r'<div class="lang" role="group"[^>]*>.*?</div>', re.S)
@@ -142,7 +164,8 @@ def set_head(html: str, title: str, desc: str, seo_block: str) -> str:
     if desc is not None:
         html = re.sub(r'<meta name="description" content=".*?">',
                       '<meta name="description" content="' + desc + '">', html, count=1, flags=re.S)
-    html = html.replace('</head>', seo_block + '\n' + THEME_INIT + '\n' + MESURE + '\n</head>', 1)
+    html = html.replace('</head>', seo_block + '\n' + THEME_INIT + '\n' + MESURE + '\n' + PREFETCH + '\n</head>', 1)
+    html = html.replace('<link rel="stylesheet" href="', FONTS + '\n<link rel="stylesheet" href="', 1)
     return html
 
 
