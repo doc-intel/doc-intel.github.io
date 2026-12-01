@@ -12,5 +12,15 @@
  "teaser": {
   "en": "A PDF can be a tagged export, a form, a scan or a phone photo, and each kind of page needs its own reader: the structure tree, the text layer, a geometry rule, an OCR engine. Measured on every kind, the cheapest reader that fits comes first, and every block keeps whether its structure was declared, inferred or guessed, because that decides what an answer may claim.",
   "fr": "Un PDF peut être un export balisé, un formulaire, un scan ou une photo, et chaque sorte de page demande son lecteur : l'arbre de structure, la couche texte, une règle de géométrie, un moteur d'OCR. Mesuré sur chaque sorte, le lecteur le moins cher qui convient passe d'abord, et chaque bloc garde si sa structure a été déclarée, inférée ou devinée, parce que cela décide de ce qu'une réponse peut affirmer."
+ },
+ "article": {
+  "key": "J00",
+  "title": "Enterprise RAG Advent Calendar: 24 Days to Shape a Perfect Pipeline",
+  "url": "https://towardsdatascience.com/enterprise-rag-advent-calendar-24-days-to-shape-a-perfect-pipeline/",
+  "platform": "TDS",
+  "teaser": {
+   "en": "Most RAG tutorials run on sample.txt, but an enterprise rarely hands you plain text: you get merged spreadsheet cells, crooked scans, slide decks nobody structured, and a contract whose version matters. Twenty-four days, one decision a day, each with the thing it makes you able to do.",
+   "fr": "Tout le monde sait faire un RAG sur sample.txt. En entreprise, personne ne vous donne du texte brut : vous avez des cellules fusionnées, des scans tordus, des slides que personne n'a structurés, et un contrat dont la version compte. Vingt-quatre jours, une décision par jour, chacune avec ce qu'elle vous rend capable de faire."
+  }
  }
 }

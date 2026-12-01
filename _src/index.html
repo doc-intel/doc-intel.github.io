@@ -150,14 +150,17 @@
     if (!j || !j.day) return;
     var set = function (id, text) { var el = document.getElementById(id); if (el && text) el.textContent = text; };
     set('advent-kicker', (fr ? 'Calendrier de l’Avent · Fenêtre ' : 'Advent calendar · Window ') + j.day + (fr ? ' sur ' : ' of ') + j.last);
-    set('advent-title', j.title && j.title[L]);
-    set('advent-teaser', j.teaser && j.teaser[L]);
+    // the published article leads (its real title and link); the planned words of the day only when none is out
+    var art = j.article;
+    set('advent-title', art ? art.title : (j.title && j.title[L]));
+    set('advent-teaser', art ? (art.teaser[L] || art.teaser.en) : (j.teaser && j.teaser[L]));
     set('advent-status', fr ? 'Fenêtre ' + j.day + ' allumée aujourd’hui : ' + j.door[L] + '.' : 'Window ' + j.day + ' is lit today: ' + j.door[L] + '.');
     set('advent-open', (fr ? 'Ouvrir la fenêtre ' : 'Open window ') + j.day);
-    if (j.url) {
+    var url = art ? art.url : j.url;
+    if (url) {
       var a = document.createElement('a');
-      a.className = 'btn'; a.href = j.url; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = fr ? 'Lire l’article du jour' : 'Read today’s article';
+      a.className = 'btn ghost'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = (fr ? 'Lire l’article sur ' : 'Read the article on ') + ((art && art.platform) || j.platform || 'TDS');
       document.getElementById('advent-cta').appendChild(a);
     }
   }).catch(function () {});
