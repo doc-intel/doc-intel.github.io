@@ -328,7 +328,7 @@
 </nav>
 <div class="monde" id="monde"></div>
 <div class="monde-toast" role="status" aria-live="polite"></div>
-<script type="application/json" id="monde-data">{"year":2026,"month":12,"until":1,"world":{"scene":"campus","as":"edi","theme":"night","name":{"en":"RAG Advent Factory","fr":"Usine de l'avent RAG"},"title":{"en":"The advent calendar of enterprise RAG","fr":"Le calendrier de l'avent du RAG d'entreprise"},"kicker":{"en":"December 2026 · twenty-four windows · four buildings and a warehouse","fr":"Décembre 2026 · vingt-quatre fenêtres · quatre bâtiments et un entrepôt"},"words":{"wait":{"en":"Window {d} lights up on December {d}.","fr":"La fenêtre {d} s'éclaire le {d} décembre."},"open":{"en":"In the calendar, the article of December {d} opens here.","fr":"Dans le calendrier, l'article du {d} décembre s'ouvre ici."}},"villages":[{"id":"matter","days":[1,6],"tone":"#f6c85f","style":"paper","landmark":"library","name":{"en":"Document parsing and indexing","fr":"Analyse des documents et indexation"},"sub":{"en":"part 1 · the paper mill","fr":"partie 1 · la papeterie"},"inside":"folder"},{"id":"memory","days":[7,12],"tone":"#ff5ad9","style":"harbour","landmark":"lighthouse","name":{"en":"Question parsing and document retrieval","fr":"Analyse de la question et recherche des documents"},"sub":{"en":"part 2 · the lighthouse","fr":"partie 2 · le phare"},"inside":"drawer"},{"id":"control","days":[13,18],"tone":"#ae8fff","style":"works","landmark":"clock","name":{"en":"Generation with validation, and tools","fr":"Génération avec validation, et outils"},"sub":{"en":"part 3 · the clockworks","fr":"partie 3 · l'horlogerie"},"inside":"panel"},{"id":"company","days":[19,24],"tone":"#b8ff62","style":"station","landmark":"station","name":{"en":"Agents in the whole business process","fr":"Les agents dans tout le processus métier"},"sub":{"en":"part 4 · the station","fr":"partie 4 · la gare"},"inside":"parcel"}],"mount":"SceneCampus"},"days":[{"day":1,"band":"matter","title":{"en":"PDF Parsing for RAG: Turn Every PDF into a Small Database","fr":"Parsing des PDF pour le RAG : faire de chaque PDF une petite base de données"}},{"day":2,"band":"matter"},{"day":3,"band":"matter"},{"day":4,"band":"matter"},{"day":5,"band":"matter"},{"day":6,"band":"matter"},{"day":7,"band":"memory"},{"day":8,"band":"memory"},{"day":9,"band":"memory"},{"day":10,"band":"memory"},{"day":11,"band":"memory"},{"day":12,"band":"memory"},{"day":13,"band":"control"},{"day":14,"band":"control"},{"day":15,"band":"control"},{"day":16,"band":"control"},{"day":17,"band":"control"},{"day":18,"band":"control"},{"day":19,"band":"company"},{"day":20,"band":"company"},{"day":21,"band":"company"},{"day":22,"band":"company"},{"day":23,"band":"company"},{"day":24,"band":"company"}],"rooms":{"1":{"day":1,"mode":"prepare","technique":{"en":"One reader per kind of page","fr":"Un lecteur par type de page"},"client":{"en":"The purchasing team","fr":"L'équipe achats"},"ask":{"en":"One PDF to prepare: page 1 exported from a word processor, page 2 a signed appendix, scanned, in two columns. Each line must say how it was read.","fr":"Un PDF à préparer : page 1 sortie d'un traitement de texte, page 2 une annexe signée, scannée, en deux colonnes. Chaque ligne dit comment on l'a lue."},"inputs":[{"icon":"pdf","label":{"en":"page 1, a native page","fr":"page 1, une page native"}},{"icon":"scan","label":{"en":"page 2, signed and scanned","fr":"page 2, signée et scannée"}}],"steps":[{"icon":"detect","name":{"en":"Detect the scanned page","fr":"Repérer la page scannée"},"does":{"en":"Page 1 has 3 fonts and 228 characters in its text layer: it is read from the file. Page 2 has no font and no text layer: it is a scan.","fr":"La page 1 a 3 polices et 228 caractères dans sa couche de texte : elle est lue dans le fichier. La page 2 n'a ni polices ni couche de texte : c'est un scan."},"gives":{"en":"page 1: text layer, page 2: OCR","fr":"page 1 : couche de texte, page 2 : OCR"}},{"icon":"model","name":{"en":"Guess from the pixels","fr":"Deviner d'après l'image"},"does":{"en":"Tesseract, a free OCR engine, reads the image of page 2 and gives each word a score. It reads Appéndix for Appendix, and scores that line 0.90.","fr":"Tesseract, un moteur d'OCR gratuit, lit l'image de la page 2 et note chaque mot. Il lit « Appéndix » pour « Appendix », et note cette ligne 0,90."},"gives":{"en":"19 lines, a score on each word","fr":"19 lignes, une note par mot"}},{"icon":"rule","name":{"en":"Order the two columns","fr":"Ordonner les colonnes"},"does":{"en":"A rule clusters the left edges of the lines. They sit in two groups, 88 to 90 points and 323 to 324, so the page is read column by column.","fr":"Une règle regroupe les bords gauches des lignes. Ils forment deux groupes, de 88 à 90 points et de 323 à 324 : la page se lit colonne par colonne."},"gives":{"en":"the lines in reading order","fr":"les lignes dans l'ordre de lecture"}},{"icon":"trace","name":{"en":"Write the provenance","fr":"Écrire la provenance"},"does":{"en":"Each row records its reader in parsing_method (fitz on page 1, tesseract on page 2) and its lowest word score in confidence. The listing fee: page 2, line 7, 0.73.","fr":"Chaque ligne note son lecteur dans parsing_method (fitz en page 1, tesseract en page 2) et son mot le plus faible dans confidence. Les frais : page 2, ligne 7, 0,73."},"gives":{"en":"5 rows by fitz, 19 by tesseract","fr":"5 lignes par fitz, 19 par tesseract"}},{"icon":"index","name":{"en":"Store the rows","fr":"Ranger les lignes"},"does":{"en":"The 24 rows go into line_df, next to page_df, toc_df and image_df. The 8 lines of page 2 with a word under 0.90 wait for a person.","fr":"Les 24 lignes vont dans line_df, à côté de page_df, toc_df et image_df. Les 8 lignes de la page 2 au mot sous 0,90 attendent une personne."},"gives":{"en":"24 rows, 8 lines to review","fr":"24 lignes, 8 à relire"}}],"output":{"title":{"en":"24 rows, ready to be cited","fr":"24 lignes, prêtes à citer"},"lines":[{"en":"Page 1: 5 rows from the text layer","fr":"Page 1 : 5 lignes de la couche texte"},{"en":"Page 2: 19 rows from OCR","fr":"Page 2 : 19 lignes de l'OCR"},{"en":"8 lines with a word under 0.90","fr":"8 lignes avec un mot sous 0,90"},{"en":"Page 2, line 7: lowest word 0.73","fr":"Page 2, ligne 7 : mot à 0,73"}]},"check":{"en":"Three checks pass: no page without a line, every box in its page, page 1 equal to its text layer.","fr":"Trois contrôles passent : nulle page sans ligne, chaque boîte dans sa page, page 1 égale au texte."},"saved":{"en":"line_df gets 5 rows from page 1 and 19 from page 2, next to page_df, toc_df and image_df.","fr":"line_df reçoit 5 lignes de la page 1 et 19 de la page 2, avec page_df, toc_df et image_df."}}}}</script>
+<script type="application/json" id="monde-data">{"year":2026,"month":12,"until":2,"world":{"scene":"campus","as":"edi","theme":"night","name":{"en":"RAG Advent Factory","fr":"Usine de l'avent RAG"},"title":{"en":"The advent calendar of enterprise RAG","fr":"Le calendrier de l'avent du RAG d'entreprise"},"kicker":{"en":"December 2026 · twenty-four windows · four buildings and a warehouse","fr":"Décembre 2026 · vingt-quatre fenêtres · quatre bâtiments et un entrepôt"},"words":{"wait":{"en":"Window {d} lights up on December {d}.","fr":"La fenêtre {d} s'éclaire le {d} décembre."},"open":{"en":"In the calendar, the article of December {d} opens here.","fr":"Dans le calendrier, l'article du {d} décembre s'ouvre ici."}},"villages":[{"id":"matter","days":[1,6],"tone":"#f6c85f","style":"paper","landmark":"library","name":{"en":"Document parsing and indexing","fr":"Analyse des documents et indexation"},"sub":{"en":"part 1 · the paper mill","fr":"partie 1 · la papeterie"},"inside":"folder"},{"id":"memory","days":[7,12],"tone":"#ff5ad9","style":"harbour","landmark":"lighthouse","name":{"en":"Question parsing and document retrieval","fr":"Analyse de la question et recherche des documents"},"sub":{"en":"part 2 · the lighthouse","fr":"partie 2 · le phare"},"inside":"drawer"},{"id":"control","days":[13,18],"tone":"#ae8fff","style":"works","landmark":"clock","name":{"en":"Generation with validation, and tools","fr":"Génération avec validation, et outils"},"sub":{"en":"part 3 · the clockworks","fr":"partie 3 · l'horlogerie"},"inside":"panel"},{"id":"company","days":[19,24],"tone":"#b8ff62","style":"station","landmark":"station","name":{"en":"Agents in the whole business process","fr":"Les agents dans tout le processus métier"},"sub":{"en":"part 4 · the station","fr":"partie 4 · la gare"},"inside":"parcel"}],"mount":"SceneCampus"},"days":[{"day":1,"band":"matter","title":{"en":"PDF Parsing for RAG: Turn Every PDF into a Small Database","fr":"Parsing des PDF pour le RAG : faire de chaque PDF une petite base de données"}},{"day":2,"band":"matter","title":{"en":"RAG Pipeline for Excel Files: From Sheets to SQL","fr":"Pipeline RAG pour les fichiers Excel : des feuilles au SQL"}},{"day":3,"band":"matter"},{"day":4,"band":"matter"},{"day":5,"band":"matter"},{"day":6,"band":"matter"},{"day":7,"band":"memory"},{"day":8,"band":"memory"},{"day":9,"band":"memory"},{"day":10,"band":"memory"},{"day":11,"band":"memory"},{"day":12,"band":"memory"},{"day":13,"band":"control"},{"day":14,"band":"control"},{"day":15,"band":"control"},{"day":16,"band":"control"},{"day":17,"band":"control"},{"day":18,"band":"control"},{"day":19,"band":"company"},{"day":20,"band":"company"},{"day":21,"band":"company"},{"day":22,"band":"company"},{"day":23,"band":"company"},{"day":24,"band":"company"}],"rooms":{"1":{"day":1,"mode":"prepare","technique":{"en":"One reader per kind of page","fr":"Un lecteur par type de page"},"client":{"en":"The purchasing team","fr":"L'équipe achats"},"ask":{"en":"One PDF to prepare: page 1 exported from a word processor, page 2 a signed appendix, scanned, in two columns. Each line must say how it was read.","fr":"Un PDF à préparer : page 1 sortie d'un traitement de texte, page 2 une annexe signée, scannée, en deux colonnes. Chaque ligne dit comment on l'a lue."},"inputs":[{"icon":"pdf","label":{"en":"page 1, a native page","fr":"page 1, une page native"}},{"icon":"scan","label":{"en":"page 2, signed and scanned","fr":"page 2, signée et scannée"}}],"steps":[{"icon":"detect","name":{"en":"Detect the scanned page","fr":"Repérer la page scannée"},"does":{"en":"Page 1 has 3 fonts and 228 characters in its text layer: it is read from the file. Page 2 has no font and no text layer: it is a scan.","fr":"La page 1 a 3 polices et 228 caractères dans sa couche de texte : elle est lue dans le fichier. La page 2 n'a ni polices ni couche de texte : c'est un scan."},"gives":{"en":"page 1: text layer, page 2: OCR","fr":"page 1 : couche de texte, page 2 : OCR"}},{"icon":"model","name":{"en":"Guess from the pixels","fr":"Deviner d'après l'image"},"does":{"en":"Tesseract, a free OCR engine, reads the image of page 2 and gives each word a score. It reads Appéndix for Appendix, and scores that line 0.90.","fr":"Tesseract, un moteur d'OCR gratuit, lit l'image de la page 2 et note chaque mot. Il lit « Appéndix » pour « Appendix », et note cette ligne 0,90."},"gives":{"en":"19 lines, a score on each word","fr":"19 lignes, une note par mot"}},{"icon":"rule","name":{"en":"Order the two columns","fr":"Ordonner les colonnes"},"does":{"en":"A rule clusters the left edges of the lines. They sit in two groups, 88 to 90 points and 323 to 324, so the page is read column by column.","fr":"Une règle regroupe les bords gauches des lignes. Ils forment deux groupes, de 88 à 90 points et de 323 à 324 : la page se lit colonne par colonne."},"gives":{"en":"the lines in reading order","fr":"les lignes dans l'ordre de lecture"}},{"icon":"trace","name":{"en":"Write the provenance","fr":"Écrire la provenance"},"does":{"en":"Each row records its reader in parsing_method (fitz on page 1, tesseract on page 2) and its lowest word score in confidence. The listing fee: page 2, line 7, 0.73.","fr":"Chaque ligne note son lecteur dans parsing_method (fitz en page 1, tesseract en page 2) et son mot le plus faible dans confidence. Les frais : page 2, ligne 7, 0,73."},"gives":{"en":"5 rows by fitz, 19 by tesseract","fr":"5 lignes par fitz, 19 par tesseract"}},{"icon":"index","name":{"en":"Store the rows","fr":"Ranger les lignes"},"does":{"en":"The 24 rows go into line_df, next to page_df, toc_df and image_df. The 8 lines of page 2 with a word under 0.90 wait for a person.","fr":"Les 24 lignes vont dans line_df, à côté de page_df, toc_df et image_df. Les 8 lignes de la page 2 au mot sous 0,90 attendent une personne."},"gives":{"en":"24 rows, 8 lines to review","fr":"24 lignes, 8 à relire"}}],"output":{"title":{"en":"24 rows, ready to be cited","fr":"24 lignes, prêtes à citer"},"lines":[{"en":"Page 1: 5 rows from the text layer","fr":"Page 1 : 5 lignes de la couche texte"},{"en":"Page 2: 19 rows from OCR","fr":"Page 2 : 19 lignes de l'OCR"},{"en":"8 lines with a word under 0.90","fr":"8 lignes avec un mot sous 0,90"},{"en":"Page 2, line 7: lowest word 0.73","fr":"Page 2, ligne 7 : mot à 0,73"}]},"check":{"en":"Three checks pass: no page without a line, every box in its page, page 1 equal to its text layer.","fr":"Trois contrôles passent : nulle page sans ligne, chaque boîte dans sa page, page 1 égale au texte."},"saved":{"en":"line_df gets 5 rows from page 1 and 19 from page 2, next to page_df, toc_df and image_df.","fr":"line_df reçoit 5 lignes de la page 1 et 19 de la page 2, avec page_df, toc_df et image_df."}},"2":{"day":2,"mode":"prepare","technique":{"en":"A type for each sheet","fr":"Un type pour chaque feuille"},"client":{"en":"The purchasing team","fr":"L'équipe achats"},"ask":{"en":"One workbook to prepare: six sheets of four kinds. No question yet: each sheet must be read the way its kind calls for.","fr":"Un classeur à préparer : six feuilles de quatre types. Pas encore de question : chaque feuille se lit comme son type le demande."},"inputs":[{"icon":"sheet","label":{"en":"the workbook, six sheets","fr":"le classeur, six feuilles"}}],"steps":[{"icon":"detect","name":{"en":"Type each sheet","fr":"Typer chaque feuille"},"does":{"en":"The first thirty rows of each sheet are previewed, then four rules give it a type. Orders is a dataset with its header on row 4. Prices holds several tables.","fr":"Les trente premières lignes de chaque feuille sont lues, puis quatre règles la typent. Orders est un jeu de données, en-tête ligne 4. Prices a plusieurs tableaux."},"gives":{"en":"the sheet catalogue, one line a sheet","fr":"le catalogue, une ligne par feuille"}},{"icon":"blocks","name":{"en":"Rebuild the headers","fr":"Rebâtir les en-têtes"},"does":{"en":"Prices is split into 5 regions, so the discount tiers leave the price grid. Merged cells give each column of the grid a header path on two levels.","fr":"Prices est découpée en 5 régions : les paliers de remise quittent la grille de prix. Les cellules fusionnées donnent à chaque colonne un chemin d'en-tête à deux niveaux."},"gives":{"en":"one line per row, with its cell range","fr":"une ligne par rangée, avec sa plage"}},{"icon":"formula","name":{"en":"Keep the formulas","fr":"Garder les formules"},"does":{"en":"Each formula is kept next to its value. The net price 290.47 in Prices!B20 is traced back to the typed cells and to a constant 500 written inside a formula.","fr":"Chaque formule est gardée à côté de sa valeur. Le prix net 290,47 de Prices!B20 est remonté jusqu'aux cellules saisies et à une constante 500 écrite dans une formule."},"gives":{"en":"the tree of the net price","fr":"l'arbre du prix net"}},{"icon":"table","name":{"en":"Write typed tables","fr":"Écrire les tables typées"},"does":{"en":"Orders is read in full from its header row and written as a Parquet file of 1,200 rows. Each column gets a clean name, like price_per_1_000_eur, and a type.","fr":"Orders est relue en entier depuis sa ligne d'en-tête et écrite en fichier Parquet de 1 200 lignes. Chaque colonne a un nom propre, comme price_per_1_000_eur, et un type."},"gives":{"en":"3 Parquet tables, clean names","fr":"3 tables Parquet, noms propres"}},{"icon":"index","name":{"en":"Link, check, store","fr":"Relier, vérifier, ranger"},"does":{"en":"A rule proposes the link from orders to suppliers when at least 95% of the values are found: here 100%. Three checks run, and everything stays on disk.","fr":"Une règle propose le lien des commandes vers les fournisseurs si 95 % des valeurs au moins s'y trouvent : ici 100 %. Trois contrôles, puis tout reste sur disque."},"gives":{"en":"1 link, everything on disk","fr":"1 lien, tout sur disque"}}],"output":{"title":{"en":"A workbook ready to query","fr":"Un classeur prêt à interroger"},"lines":[{"en":"6 sheets typed, 5 regions in Prices","fr":"6 feuilles typées, 5 régions dans Prices"},{"en":"Prices!B20 = 290.47, with its formulas","fr":"Prices!B20 = 290,47, avec ses formules"},{"en":"orders: 1,200 typed rows","fr":"orders : 1 200 lignes typées"},{"en":"1 link, 100% of the values found","fr":"1 lien, 100 % des valeurs trouvées"}]},"check":{"en":"Dashboard!B4 sums Orders by formula: 1,941,044.01, the total the table on disk gives too.","fr":"Dashboard!B4 somme Orders par formule : 1 941 044,01, comme la table sur disque."},"saved":{"en":"Kept on disk: the catalogue, the regions, the records, the Parquet files and the links.","fr":"Sur disque : le catalogue, les régions, les lignes, les fichiers Parquet, les liens."}}}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function (global) {
@@ -3101,6 +3101,349 @@
 })(window);
 (function (global) {
   'use strict';
+  var SHEETS = [
+    ['ReadMe', 6, 1, 'document', 1, null, 4, [[1, 1, 1, 6]]],
+    ['Prices', 23, 9, 'multi', 5, null, 3, [[1, 1, 6, 2], [1, 4, 6, 9], [8, 4, 9, 7], [1, 12, 2, 20], [1, 23, 1, 23]]],
+    ['Params', 4, 3, 'dataset', 1, 1, 2, [[1, 1, 3, 4]]],
+    ['Orders', 1204, 9, 'dataset', 2, 4, 2, [[1, 1, 1, 2], [1, 4, 9, 30]]],
+    ['Suppliers', 9, 4, 'dataset', 1, 1, 2, [[1, 1, 4, 9]]],
+    ['Dashboard', 16, 3, 'dashboard', 3, null, 1, [[1, 1, 1, 2], [1, 4, 2, 6], [1, 8, 3, 16]]]
+  ];
+  var GRID = [['M6 x 20', 139, 164, 198, 234, 4120, 5000, 0.05], ['M8 x 30', 156, 184, 231, 273, 6875, 20000, 0.11],
+              ['M10 x 40', 182, 215, 264, 312, 2310, null, null], ['Total', null, null, null, null, 13305, null, null]];
+  var TREE = [
+    [0, 'Prices!B20', '290.47', '=ROUND(B17+B18+B19,2)', 'Net price per 1,000'],
+    [1, 'B17', '273', '=E7', 'Price before adjustment'],
+    [2, 'E7', '273', '=ROUND(D7*(1+Params!$B$3),0)', ''],
+    [3, 'D7', '231', null, 'Socket screws / Plain'],
+    [3, 'Params!B3', '0.18', null, 'Zinc plating loading'],
+    [1, 'B18', '32.76', '=IF(B15>500,B17*Params!$B$4,0)', 'Freight surcharge'],
+    [2, '500', '', 'const', ''],
+    [2, 'B15', '640', null, 'Delivery distance (km)'],
+    [2, 'B17', '273', '=E7', ''],
+    [2, 'Params!B4', '0.12', null, 'Freight surcharge'],
+    [1, 'B19', '-15.288', '=-(B17+B18)*VLOOKUP(B16,H5:I7,2,1)', '']
+  ];
+  var COLS = [['Order ID', 'order_id', 'object'], ['Order date', 'order_date', 'datetime64[ns]'], ['Supplier ID', 'supplier_id', 'object'],
+              ['Family', 'family', 'object'], ['Size', 'size', 'object'], ['Finish', 'finish', 'object'], ['Qty (pieces)', 'qty_pieces', 'int64'],
+              ['Price per 1,000 (EUR)', 'price_per_1_000_eur', 'float64'], ['Amount (EUR)', 'amount_eur', 'float64']];
+  var T = {
+    b0: {en: 'Type each sheet from its first 30 rows', fr: 'Typer chaque feuille sur ses 30 premières lignes'},
+    b0s: {en: 'Regions are blocks of filled cells. Four rules read them, with no model.', fr: 'Des régions de cellules remplies, puis quatre règles. Aucun modèle.'},
+    hSheet: {en: 'SHEET', fr: 'FEUILLE'}, hSize: {en: 'ROWS × COLS', fr: 'LIG. × COL.'}, hReg: {en: 'REGIONS', fr: 'RÉGIONS'},
+    hRule: {en: 'RULE', fr: 'RÈGLE'}, hType: {en: 'TYPE', fr: 'TYPE'}, hHead: {en: 'HEADER ROW', fr: "LIGNE D'EN-TÊTE"},
+    dataset: {en: 'dataset', fr: 'jeu de données'}, multi: {en: 'several tables', fr: 'plusieurs tables'},
+    document: {en: 'document', fr: 'document'}, dashboard: {en: 'dashboard', fr: 'tableau de bord'},
+    rules: {en: 'FOUR RULES, IN THIS ORDER', fr: 'QUATRE RÈGLES, DANS CET ORDRE'},
+    r1: {en: 'no typed number, and formulas that read other sheets: a dashboard', fr: "aucun nombre saisi, des formules qui lisent d'autres feuilles : tableau de bord"},
+    r2: {en: 'one table, at most a title above it: a dataset, its header row recorded', fr: "une table, au plus un titre au-dessus : jeu de données, ligne d'en-tête notée"},
+    r3: {en: 'two blocks or more: several tables', fr: 'deux blocs ou plus : plusieurs tables'},
+    r4: {en: 'everything else: a document', fr: 'tout le reste : un document'},
+    skip: {en: 'Orders: skiprows = 3, so that row 4 is the header', fr: "Orders : skiprows = 3, la ligne 4 est donc l'en-tête"},
+    b1: {en: 'Rebuild the headers the layout hides', fr: 'Rebâtir les en-têtes que la mise en page cache'},
+    b1s: {en: 'Prices, rows 4 to 9. A merged header keeps its label in its top left cell only.', fr: "Prices, lignes 4 à 9. Un en-tête fusionné ne garde son libellé qu'en haut à gauche."},
+    gap1: {en: 'column G is empty:', fr: 'la colonne G est vide :'}, gap2: {en: 'two regions, not one', fr: 'deux régions, pas une'},
+    reg2: {en: 'A4:F9 · 2 header rows', fr: "A4:F9 · 2 lignes d'en-tête"}, reg3: {en: 'H4:I7 · 1 header row', fr: "H4:I7 · 1 ligne d'en-tête"},
+    reg5: {en: '5 regions in Prices', fr: '5 régions dans Prices'},
+    path: {en: 'HEADER PATH OF COLUMN E: THE MERGED RANGE, THEN THE CELL', fr: "CHEMIN D'EN-TÊTE DE LA COLONNE E : LA PLAGE FUSIONNÉE, PUIS LA CELLULE"},
+    rec: {en: 'ONE RECORD, ONE LINE, WITH ITS CELL RANGE', fr: 'UN ENREGISTREMENT, UNE LIGNE, AVEC SA PLAGE DE CELLULES'},
+    b2: {en: 'Keep each formula next to its value', fr: 'Garder chaque formule à côté de sa valeur'},
+    b2s: {en: 'Opened twice with openpyxl, formulas then values, joined cell by cell.', fr: 'Ouvert deux fois par openpyxl, formules puis valeurs, jointes cellule par cellule.'},
+    values: {en: 'values', fr: 'valeurs'}, formulas: {en: 'formulas', fr: 'formules'}, typed: {en: 'typed', fr: 'saisi'},
+    konst: {en: 'constant 500, written in the formula only', fr: 'constante 500, écrite dans la formule seulement'},
+    edge: {en: 'RANGE: an edge', fr: 'RANGE : une arête'}, konst2: {en: 'NUMBER: a constant', fr: 'NUMBER : une constante'},
+    recalc: {en: '19 recalculated', fr: '19 recalculées'}, hidden: {en: '500 km: in no header, in no parameter', fr: '500 km : dans aucun en-tête, aucun paramètre'},
+    b3: {en: 'Write each dataset sheet as a typed table', fr: 'Écrire chaque feuille de données en table typée'},
+    b3s: {en: 'Read in full from its header row. Each column gets a clean name and a type.', fr: "Relue en entier depuis l'en-tête : un nom propre et un type par colonne."},
+    hTyped: {en: 'HEADER AS TYPED', fr: 'EN-TÊTE SAISI'}, hClean: {en: 'CLEAN NAME', fr: 'NOM PROPRE'}, hDtype: {en: 'TYPE', fr: 'TYPE'},
+    written: {en: 'WRITTEN TO tables/', fr: 'ÉCRIT DANS tables/'}, rows: {en: 'rows', fr: 'lignes'}, cols: {en: 'columns', fr: 'colonnes'},
+    file: {en: 'orders: 1200 rows, tables/orders.parquet, 33,121 bytes', fr: 'orders: 1200 rows, tables/orders.parquet, 33,121 bytes'},
+    from4: {en: 'rows 1 to 3 are skipped: the table starts under row 4', fr: 'les lignes 1 à 3 sont sautées : la table commence sous la ligne 4'},
+    b4: {en: 'Link the tables, check, then store', fr: 'Lier les tables, contrôler, puis ranger'},
+    b4s: {en: 'A rule proposes the link, three checks run, and everything stays on disk.', fr: 'Une règle propose le lien, trois contrôles passent, tout reste sur disque.'},
+    link: {en: 'THE LINK RULE', fr: 'LA RÈGLE DU LIEN'}, found: {en: '100% found', fr: '100 % trouvées'},
+    linkRule: {en: 'same column name · unique values there · at least 95% found', fr: 'même nom de colonne · valeurs uniques en face · au moins 95 % trouvées'},
+    vals: {en: '1,200 values', fr: '1 200 valeurs'}, uniq: {en: '8 unique values, one a row', fr: '8 valeurs uniques, une par ligne'},
+    checks: {en: 'THREE CHECKS BEFORE THE WORKBOOK IS USED', fr: "TROIS CONTRÔLES AVANT D'UTILISER LE CLASSEUR"},
+    c1: {en: 'every formula has a computed value', fr: 'chaque formule a une valeur calculée'},
+    c2: {en: 'each table has the rows of its sheet under the header', fr: "chaque table a les lignes de sa feuille sous l'en-tête"},
+    c3: {en: 'a SUM in a sheet equals the sum on the table', fr: "un SUM d'une feuille égale la somme sur la table"},
+    disk: {en: 'ON DISK, ONE TABLE BETWEEN TWO STEPS', fr: 'SUR DISQUE, UNE TABLE ENTRE DEUX ÉTAPES'},
+    k1: {en: 'catalogue', fr: 'catalogue'}, k1b: {en: '6 sheets', fr: '6 feuilles'}, k2: {en: 'regions', fr: 'régions'}, k2b: {en: '5 in Prices', fr: '5 dans Prices'},
+    k3: {en: 'records', fr: 'lignes'}, k3b: {en: '1 line per row', fr: '1 par rangée'}, k4: {en: 'Parquet', fr: 'Parquet'}, k4b: {en: '3 tables', fr: '3 tables'},
+    k5: {en: 'links', fr: 'liens'}, k5b: {en: '1 link', fr: '1 lien'}
+  };
+  var BLUE = ['#2a55ad', '#e2ebfb'], TEAL = ['#0f6f7a', '#d8f0f2'], GREEN = ['#1b7d52', '#d9f2e5'], AMBER = ['#a5630f', '#fbecc8'],
+      RED = ['#b3261e', '#fde3e0'], GREY = ['#5f5a4a', '#ece6d2'];
+  var TYPE = {dataset: BLUE, multi: ['#5b3fa8', '#ece6fb'], document: GREY, dashboard: TEAL};
+  global.PieceSalle = global.PieceSalle || {};
+  global.PieceSalle[2] = {
+    key: 'post', font: '"Special Elite", "Courier New", monospace', weight: '400', stripe: ['#c0392b', '#f6ecd4', '#1f4fa8', '#f6ecd4'],
+    panel: {bg: '#f6ecd4', edge: '#1f4fa8', ink: '#22304f', soft: '#5a5f70', kicker: '#c0392b', r: '4px', bw: '2px', bandh: '10px',
+            band: 'repeating-linear-gradient(135deg,#c0392b 0 12px,#f6ecd4 12px 24px,#1f4fa8 24px 36px,#f6ecd4 36px 48px)', dock: 'right'},
+    walls: {wall: 0xf0e2bd, dado: 0x2f5d47, floor: 0x7a5a3c, ceil: 0xf8f0d8, kind: 'panels', hi: 0x3d735a,
+            floorKind: 'planks', floorHi: 0x654a30}
+  };
+  global.PieceTravail = global.PieceTravail || {};
+  global.PieceTravail[2] = function (kit) {
+    var tx = kit.tx, d = kit.d, SANS = kit.SANS, MONO = kit.MONO, SERIF = kit.SERIF, INK = kit.INK;
+    function label(g, s, x, y, ink, align) { d.text(g, s, x, y, 19, {font: MONO, bold: true, ink: ink || '#7a7566', align: align}); }
+    function box(g, x, y, w, h, fill, line, lw) {
+      if (fill) { g.fillStyle = fill; g.fillRect(x, y, w, h); }
+      if (line) { g.strokeStyle = line; g.lineWidth = lw || 1.5; g.strokeRect(x, y, w, h); }
+    }
+    function badge(g, n, x, y) {
+      g.fillStyle = BLUE[0]; g.beginPath(); g.arc(x, y, 13, 0, Math.PI * 2); g.fill();
+      d.text(g, String(n), x, y - 11, 19, {font: MONO, bold: true, ink: '#fff', align: 'center'});
+    }
+    function tick(g, x, y) {
+      g.fillStyle = GREEN[0]; g.beginPath(); g.arc(x, y, 14, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 3.5; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(x - 6, y); g.lineTo(x - 1.5, y + 5); g.lineTo(x + 7, y - 5); g.stroke();
+    }
+    function map(g, x, y, s) {
+      box(g, x, y, 72, 36, '#ffffff', '#b9b3a2', 1);
+      s[7].forEach(function (r) {
+        g.fillStyle = TYPE[s[3]][0];
+        g.fillRect(x + (r[0] - 1) * 8 + 1, y + (r[1] - 1) * 1.2 + 0.5, (r[2] - r[0] + 1) * 8 - 2, Math.max(2, (r[3] - r[1] + 1) * 1.2 - 0.8));
+      });
+    }
+    var CW = [34, 96, 66, 120, 66, 120, 92, 20, 170, 96], CX = [40], GY = 126, HY = 26, RH = 31, R4 = 48;
+    CW.forEach(function (w, i) { CX.push(CX[i] + w); });
+    function rh(r) { return r === 4 ? R4 : RH; }
+    function ry(r) { var y = GY + HY; for (var k = 4; k < r; k++) y += rh(k); return y; }
+    function cell(g, c0, r0, c1, r1, s, o) {
+      o = o || {};
+      var x = CX[c0], y = ry(r0), w = CX[c1 + 1] - x, h = ry(r1 + 1) - y;
+      box(g, x, y, w, h, o.fill || '#ffffff', '#c9c3b0', 1);
+      if (s == null) return;
+      var lines = String(s).split('\n'), y0 = y + (h - lines.length * 22) / 2 + 1;
+      lines.forEach(function (l, i) {
+        d.text(g, l, o.num ? x + w - 8 : o.mid ? x + w / 2 : x + 8, y0 + i * 22, 19,
+               {font: o.num ? MONO : SANS, bold: o.bold, ink: o.ink, align: o.num ? 'right' : o.mid ? 'center' : 'left', max: w - 10});
+      });
+    }
+    function prices(g) {
+      var c, r;
+      box(g, CX[0], GY, CX[10] - CX[0], HY, '#ece6d2', '#c9c3b0', 1);
+      for (c = 1; c <= 9; c++) {
+        box(g, CX[c], GY, CW[c], HY, null, '#c9c3b0', 1);
+        d.text(g, 'ABCDEFGHI'.charAt(c - 1), CX[c] + CW[c] / 2, GY + 3, 19, {font: MONO, bold: true, ink: '#7a7566', align: 'center'});
+      }
+      for (r = 4; r <= 9; r++) {
+        box(g, CX[0], ry(r), CW[0], rh(r), '#ece6d2', '#c9c3b0', 1);
+        d.text(g, String(r), CX[0] + CW[0] / 2, ry(r) + (rh(r) - 21) / 2, 19, {font: MONO, bold: true, ink: '#7a7566', align: 'center'});
+        for (c = 1; c <= 9; c++) cell(g, c, r, c, r, null);
+      }
+      var H = {fill: BLUE[1], bold: true, mid: true}, H3 = {fill: TEAL[1], bold: true};
+      cell(g, 1, 4, 1, 5, 'Size', H); cell(g, 2, 4, 3, 4, 'Hex bolts', H); cell(g, 4, 4, 5, 4, 'Socket screws', H);
+      cell(g, 6, 4, 6, 5, 'Boxes\nsold\n2025', H);
+      ['Plain', 'Zinc plated', 'Plain', 'Zinc plated'].forEach(function (s, i) { cell(g, 2 + i, 5, 2 + i, 5, s, H); });
+      cell(g, 8, 4, 8, 4, 'Order from\n(pieces)', H3); cell(g, 9, 4, 9, 4, 'Discount', H3);
+      cell(g, 8, 5, 8, 5, '1000', {num: true}); cell(g, 9, 5, 9, 5, '0', {num: true});
+      GRID.forEach(function (row, i) {
+        cell(g, 1, 6 + i, 1, 6 + i, row[0], {bold: i === 3});
+        for (var k = 1; k <= 5; k++) if (row[k] != null) cell(g, 1 + k, 6 + i, 1 + k, 6 + i, row[k], {num: true});
+        if (row[6] != null) { cell(g, 8, 6 + i, 8, 6 + i, row[6], {num: true}); cell(g, 9, 6 + i, 9, 6 + i, row[7], {num: true}); }
+      });
+      g.save(); g.beginPath(); g.rect(CX[7], ry(4), CW[7], ry(10) - ry(4)); g.clip();
+      g.fillStyle = '#f1ecdc'; g.fillRect(CX[7], ry(4), CW[7], ry(10) - ry(4));
+      g.strokeStyle = '#b9b3a2'; g.lineWidth = 1.5;
+      for (var k = -6; k < 14; k++) { g.beginPath(); g.moveTo(CX[7], ry(4) + k * 18 + 28); g.lineTo(CX[7] + 28, ry(4) + k * 18); g.stroke(); }
+      g.restore();
+      box(g, CX[1], ry(4), CX[7] - CX[1], ry(10) - ry(4), null, BLUE[0], 4);
+      box(g, CX[8], ry(4), CX[10] - CX[8], ry(8) - ry(4), null, TEAL[0], 4);
+      d.text(g, tx(T.gap1), CX[8] + 10, ry(8) + 6, 19, {italic: true, ink: '#7a7566'});
+      d.text(g, tx(T.gap2), CX[8] + 10, ry(9) + 5, 19, {italic: true, bold: true, ink: '#7a7566'});
+    }
+    return {
+      look: {top: 0xcfdccf, legs: 0x2f5d47, flow: 'drawers', flowHex: 0xb58a55, bench: 'counter', board: 'clip',
+             paper: {kind: 'grid', ground: '#f3f9f1', paper: '#fbfefa', line: '#8fc49c'}},
+      line: {
+        kinds: ['dataset', 'tables', 'document', 'dashboard'], mix: [2, 1, 0, 0, 0, 3], main: 0,
+        stations: [{x: -0.78, name: {en: 'Type', fr: 'Typer'}, lanes: [0, 1], hex: 0x3d6f9a},
+                   {x: -0.42, name: {en: 'Headers', fr: 'En-têtes'}, lanes: [0], hex: 0x5a6fc0},
+                   {x: -0.06, name: {en: 'Formulas', fr: 'Formules'}, lanes: [0], hex: 0x5a6fc0},
+                   {x: 0.3, name: {en: 'Tables', fr: 'Tables'}, lanes: [0], hex: 0x2a7f8f},
+                   {x: 0.62, name: {en: 'Store', fr: 'Ranger'}, lanes: [0, 1], hex: 0x2f7d58}],
+        lane: function (kind, after) { return kind === 0 ? 0 : kind === 1 ? (after >= 2 ? 1 : 0) : (after >= 0 ? 1 : 0); },
+        skin: function (g, w, h, kind, after) {
+          var i, k, ink = '#2b3040', type = ['dataset', 'multi', 'document', 'dashboard'][kind];
+          g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+          g.strokeStyle = '#e4e0d2'; g.lineWidth = 1;
+          for (i = 1; i < 8; i++) { g.beginPath(); g.moveTo(i * 26, 0); g.lineTo(i * 26, h - 24); g.stroke(); }
+          for (i = 1; i < 7; i++) { g.beginPath(); g.moveTo(0, i * 18 + 2); g.lineTo(w, i * 18 + 2); g.stroke(); }
+          g.fillStyle = '#dfe6dc'; g.fillRect(0, h - 24, w, 24);
+          g.fillStyle = '#ffffff'; g.fillRect(10, h - 24, 70, 18); g.fillStyle = '#3f7a56'; g.fillRect(10, h - 9, 70, 3);
+          g.fillStyle = ink;
+          if (kind === 0) {
+            g.fillRect(8, 8, 120, 7); g.fillRect(8, 26, 150, 4);
+            g.fillStyle = after >= 1 ? BLUE[0] : ink; g.fillRect(8, 58, 192, after >= 1 ? 14 : 7);
+            g.fillStyle = ink;
+            for (i = 0; i < 3; i++) for (k = 0; k < 6; k++) g.fillRect(10 + k * 32, 80 + i * 18, k % 2 ? 16 : 24, 4);
+            if (after >= 3) { g.strokeStyle = BLUE[0]; g.lineWidth = 2; for (k = 1; k < 6; k++) { g.beginPath(); g.moveTo(6 + k * 32, 58); g.lineTo(6 + k * 32, 126); g.stroke(); } g.strokeRect(6, 58, 196, 68); }
+          } else if (kind === 1) {
+            g.fillRect(8, 8, 110, 7);
+            g.fillStyle = after >= 1 ? BLUE[0] : ink; g.fillRect(10, 28, 112, after >= 1 ? 16 : 7);
+            g.fillStyle = after >= 1 ? TEAL[0] : ink; g.fillRect(140, 28, 56, after >= 1 ? 9 : 7);
+            g.fillStyle = ink;
+            for (i = 0; i < 3; i++) { for (k = 0; k < 4; k++) g.fillRect(12 + k * 28, 52 + i * 14, 18, 4); if (i < 2) { g.fillRect(142, 46 + i * 14, 20, 4); g.fillRect(172, 46 + i * 14, 16, 4); } }
+            for (i = 0; i < 2; i++) { g.fillRect(12, 102 + i * 12, 44, 4); g.fillRect(68, 102 + i * 12, 18, 4); }
+            if (after >= 1) { g.lineWidth = 3; g.strokeStyle = BLUE[0]; g.strokeRect(6, 24, 120, 68); g.strokeStyle = TEAL[0]; g.strokeRect(136, 24, 64, 50); g.strokeStyle = '#7a7566'; g.strokeRect(6, 96, 90, 28); }
+            if (after >= 2) { g.fillStyle = BLUE[0]; [[36, 48], [92, 48], [36, 62], [92, 62], [64, 98], [64, 110]].forEach(function (p) { g.fillRect(p[0], p[1], 12, 12); }); }
+          } else if (kind === 2) {
+            for (i = 0; i < 6; i++) g.fillRect(10, 10 + i * 18, i ? (i % 2 ? 180 : 150) : 96, i ? 4 : 7);
+            if (after >= 1) { g.strokeStyle = '#7a7566'; g.lineWidth = 3; g.strokeRect(5, 5, 194, 112); }
+          } else {
+            g.fillRect(8, 8, 130, 7);
+            for (i = 0; i < 3; i++) { g.fillRect(10, 34 + i * 16, 70, 4); g.fillStyle = after >= 2 ? BLUE[0] : '#8c8672'; g.fillRect(100, 30 + i * 16, 44, 11); g.fillStyle = ink; }
+            for (i = 0; i < 2; i++) { g.fillRect(10, 96 + i * 14, 30, 4); g.fillStyle = after >= 2 ? BLUE[0] : '#8c8672'; g.fillRect(100, 92 + i * 14, 44, 11); g.fillRect(156, 92 + i * 14, 30, 11); g.fillStyle = ink; }
+          }
+          if (after >= 0) {
+            g.fillStyle = TYPE[type][0]; g.fillRect(w - 66, 0, 66, 24);
+            g.fillStyle = '#ffffff'; g.font = '800 17px ' + MONO; g.textAlign = 'center'; g.textBaseline = 'middle';
+            g.fillText(['DATA', 'TABLES', 'TEXT', 'DASH'][kind], w - 33, 13);
+          }
+          if (after >= 4) { g.fillStyle = '#3fae78'; g.fillRect(w - 34, h - 24, 34, 24); }
+          g.strokeStyle = '#8c8672'; g.lineWidth = 3; g.strokeRect(1.5, 1.5, w - 3, h - 3);
+        },
+        bins: [{name: {en: 'Catalogue', fr: 'Catalogue'}}, {name: {en: 'Records', fr: 'Lignes'}}, {name: {en: 'Parquet', fr: 'Parquet'}}]
+      },
+      boards: [
+        function (g) {
+          d.title(g, tx(T.b0), tx(T.b0s));
+          label(g, tx(T.hSheet), 40, 128); label(g, tx(T.hSize), 178, 128); label(g, tx(T.hReg), 322, 128); label(g, tx(T.hRule), 452, 128);
+          label(g, tx(T.hType), 526, 128); label(g, tx(T.hHead), 810, 128, null, 'right'); label(g, 'SKIPROWS', 920, 128, null, 'right');
+          SHEETS.forEach(function (s, i) {
+            var y = 154 + i * 42;
+            box(g, 30, y, 900, 40, i % 2 ? '#f4efe0' : '#ffffff');
+            d.text(g, s[0], 40, y + 8, 21, {font: MONO, bold: true});
+            d.text(g, s[1] + ' × ' + s[2], 178, y + 9, 20, {font: MONO});
+            map(g, 322, y + 2, s);
+            d.text(g, String(s[4]), 408, y + 8, 21, {font: MONO, bold: true});
+            badge(g, s[6], 474, y + 20);
+            d.chip(g, 526, y + 1, tx(T[s[3]]), TYPE[s[3]], 186);
+            if (s[5] != null) {
+              d.text(g, String(s[5]), 810, y + 8, 21, {font: MONO, bold: true, align: 'right'});
+              d.text(g, String(s[5] - 1), 920, y + 8, 21, {font: MONO, bold: true, align: 'right', ink: s[5] > 1 ? BLUE[0] : INK});
+            }
+          });
+          label(g, tx(T.rules), 40, 416);
+          [T.r1, T.r2, T.r3, T.r4].forEach(function (r, i) {
+            badge(g, i + 1, 54, 458 + i * 28);
+            d.text(g, tx(r), 78, 447 + i * 28, 20, {max: 842});
+          });
+          d.text(g, tx(T.skip), 40, 562, 20, {font: MONO, bold: true, ink: BLUE[0], max: 880});
+        },
+        function (g) {
+          d.title(g, tx(T.b1), tx(T.b1s));
+          prices(g);
+          var y = ry(10) + 8, x = 40;
+          x += d.chip(g, x, y, tx(T.reg2), BLUE) + 10;
+          x += d.chip(g, x, y, tx(T.reg3), TEAL) + 10;
+          d.chip(g, x, y, tx(T.reg5), GREY);
+          label(g, tx(T.path), 40, y + 46);
+          var py = y + 70;
+          x = 40;
+          x += d.chip(g, x, py, 'D4:E4  Socket screws', BLUE) + 12;
+          x += d.text(g, '/', x, py + 6, 24, {font: MONO, bold: true}) + 12;
+          x += d.chip(g, x, py, 'E5  Zinc plated', BLUE) + 14;
+          x += d.text(g, '→', x, py + 5, 24, {bold: true, ink: BLUE[0]}) + 14;
+          box(g, x, py, 920 - x, 38, BLUE[0]);
+          d.text(g, 'Socket screws / Zinc plated', x + (920 - x) / 2, py + 8, 21, {bold: true, ink: '#fff', align: 'center', max: 906 - x});
+          label(g, tx(T.rec), 40, py + 46);
+          box(g, 40, py + 70, 880, 80, '#ffffff', '#c9c3b0', 1.5);
+          g.fillStyle = BLUE[0]; g.fillRect(40, py + 70, 6, 80);
+          ['Prices!A7:F7 | Size: M8 x 30 | Hex bolts / Plain: 156 |', 'Hex bolts / Zinc plated: 184 | Socket screws / Plain: 231 |',
+           'Socket screws / Zinc plated: 273 | Boxes sold 2025: 6875'].forEach(function (l, i) {
+            d.text(g, l, 58, py + 76 + i * 24, 19, {font: MONO, bold: !i, max: 850});
+          });
+        },
+        function (g) {
+          d.title(g, tx(T.b2), tx(T.b2s));
+          var x = 40;
+          x += d.chip(g, x, 126, tx(T.values) + '  E7 = 273', GREY) + 10;
+          x += d.text(g, '+', x, 131, 24, {font: MONO, bold: true}) + 10;
+          x += d.chip(g, x, 126, tx(T.formulas) + '  E7 =ROUND(D7*(1+Params!$B$3),0)', BLUE) + 10;
+          TREE.forEach(function (n, i) {
+            var y = 180 + i * 33, lx = 48 + n[0] * 36, w;
+            g.strokeStyle = '#b9b3a2'; g.lineWidth = 2;
+            if (n[0]) { g.beginPath(); g.moveTo(lx - 24, y - 6); g.lineTo(lx - 24, y + 12); g.lineTo(lx - 6, y + 12); g.stroke(); }
+            if (n[3] === 'const') {
+              box(g, lx - 2, y - 2, 920 - lx - 250, 30, RED[1], RED[0], 2);
+              d.text(g, tx(T.konst), lx + 10, y + 2, 20, {bold: true, ink: RED[0], max: 920 - lx - 274});
+              return;
+            }
+            w = d.text(g, n[1], lx, y + 1, 20, {font: MONO, bold: true, ink: BLUE[0]});
+            w += d.text(g, ' = ' + n[2], lx + w, y + 1, 20, {font: MONO, bold: true});
+            if (n[3]) w += d.text(g, n[3], lx + w + 18, y + 2, 19, {font: MONO, ink: BLUE[0]}) + 18;
+            else { d.chip(g, lx + w + 16, y - 5, tx(T.typed), AMBER, 86); w += 102; }
+            if (n[4] && 904 - lx - w > 120) d.text(g, n[4], 920, y + 2, 19, {ink: '#7a7566', align: 'right', max: 904 - lx - w});
+          });
+          x = 40;
+          x += d.chip(g, x, 550, tx(T.edge), BLUE) + 10;
+          x += d.chip(g, x, 550, tx(T.konst2), BLUE) + 10;
+          d.chip(g, x, 550, tx(T.hidden), RED, 920 - x);
+        },
+        function (g) {
+          d.title(g, tx(T.b3), tx(T.b3s));
+          label(g, tx(T.hTyped), 40, 128); label(g, tx(T.hClean), 300, 128); label(g, tx(T.hDtype), 548, 128);
+          COLS.forEach(function (c, i) {
+            var y = 156 + i * 36;
+            box(g, 30, y, 680, 34, i % 2 ? '#f4efe0' : '#ffffff');
+            d.text(g, c[0], 40, y + 6, 20, {max: 220});
+            d.text(g, '→', 268, y + 4, 22, {bold: true, ink: BLUE[0]});
+            d.text(g, c[1], 300, y + 6, 20, {font: MONO, bold: true, ink: BLUE[0]});
+            d.text(g, c[2], 548, y + 7, 19, {font: MONO, ink: '#4d4a40'});
+          });
+          label(g, tx(T.written), 728, 128, GREEN[0]);
+          [['orders', '1,200', 9], ['suppliers', '8', 4], ['params', '3', 3]].forEach(function (t, i) {
+            var y = 156 + i * 108;
+            box(g, 728, y, 192, 98, GREEN[1], GREEN[0], 2.5);
+            g.fillStyle = GREEN[0]; g.fillRect(728, y, 192, 8);
+            d.text(g, t[0], 742, y + 16, 22, {font: MONO, bold: true, ink: GREEN[0]});
+            d.text(g, (kit.lang === 'fr' ? t[1].replace(',', ' ') : t[1]) + ' ' + tx(T.rows), 742, y + 44, 20, {bold: true});
+            d.text(g, t[2] + ' ' + tx(T.cols), 742, y + 68, 19, {ink: '#4d4a40'});
+          });
+          box(g, 40, 492, 880, 38, '#ffffff', '#c9c3b0', 1.5);
+          d.text(g, tx(T.file), 54, 500, 20, {font: MONO, bold: true, max: 856});
+          d.text(g, tx(T.from4), 40, 548, 20, {ink: BLUE[0], bold: true, max: 880});
+        },
+        function (g) {
+          d.title(g, tx(T.b4), tx(T.b4s));
+          label(g, tx(T.link), 40, 126);
+          box(g, 40, 152, 300, 74, BLUE[1], BLUE[0], 2.5);
+          d.text(g, 'orders.supplier_id', 54, 160, 21, {font: MONO, bold: true, ink: BLUE[0]}); d.text(g, tx(T.vals), 54, 190, 20);
+          box(g, 580, 152, 340, 74, BLUE[1], BLUE[0], 2.5);
+          d.text(g, 'suppliers.supplier_id', 594, 160, 21, {font: MONO, bold: true, ink: BLUE[0]}); d.text(g, tx(T.uniq), 594, 190, 20);
+          g.strokeStyle = BLUE[0]; g.lineWidth = 3.5; g.lineCap = 'round'; g.lineJoin = 'round';
+          g.beginPath(); g.moveTo(346, 204); g.lineTo(570, 204); g.moveTo(558, 195); g.lineTo(572, 204); g.lineTo(558, 213); g.stroke();
+          d.text(g, tx(T.found), 460, 164, 20, {bold: true, ink: BLUE[0], align: 'center', max: 226});
+          d.text(g, tx(T.linkRule), 40, 236, 20, {ink: '#4d4a40', max: 880});
+          label(g, tx(T.checks), 40, 278);
+          [[T.c1, T.recalc], [T.c2, '1200 · 8 · 3'], [T.c3, '1941044.01']].forEach(function (c, i) {
+            var y = 304 + i * 42;
+            box(g, 30, y, 900, 38, i % 2 ? '#f4efe0' : '#ffffff');
+            tick(g, 56, y + 19);
+            d.text(g, tx(c[0]), 82, y + 7, 21, {max: 600});
+            d.text(g, typeof c[1] === 'string' ? c[1] : tx(c[1]), 920, y + 8, 20, {font: MONO, bold: true, align: 'right', ink: GREEN[0]});
+          });
+          d.text(g, 'Dashboard!B4 =SUM(Orders!I5:I1204)   =   SUM(orders.amount_eur)', 82, 432, 19, {font: MONO, ink: '#4d4a40', max: 838});
+          label(g, tx(T.disk), 40, 470, GREEN[0]);
+          [[T.k1, T.k1b], [T.k2, T.k2b], [T.k3, T.k3b], [T.k4, T.k4b], [T.k5, T.k5b]].forEach(function (k, i) {
+            var x = 40 + i * 178;
+            box(g, x, 496, 168, 84, GREEN[1], GREEN[0], 2.5);
+            g.fillStyle = GREEN[0]; g.fillRect(x, 496, 168, 8);
+            d.text(g, tx(k[0]), x + 12, 512, 22, {font: MONO, bold: true, ink: GREEN[0], max: 146});
+            d.text(g, tx(k[1]), x + 12, 544, 20, {max: 146});
+          });
+        }
+      ]
+    };
+  };
+})(window);
+(function (global) {
+  'use strict';
   var TAU = Math.PI * 2;
   var BAY = 2.7, WW = 1.9, WH = 2.45, SILL = 0.55, FLOOR = 3.6, BASE = 0.5, WALL = 0.35;
   var SITES = [
@@ -4856,6 +5199,25 @@
         cartons(b, 0.42, 1.18, 1.66, ZB + 0.18, 0.36, 0.3, C.kraft, T.hex);
         sack(b, 0.95, -1.5, 0.9, C.sack);
       };
+      ROOMS[2] = function (b, T) {
+        pendant(b, T.hex);
+        var w = 2.0, h = 1.5, y0 = 1.05, d = 0.3, i, j;
+        b.put(w, h, 0.02, C.woodD, 0, y0, ZB + 0.02);
+        for (i = 0; i <= 6; i++) b.put(0.03, h, d, C.wood, -w / 2 + i * w / 6, y0, ZB + d / 2);
+        for (j = 0; j <= 4; j++) b.put(w + 0.03, 0.03, d, C.wood, 0, y0 + j * (h - 0.03) / 4, ZB + d / 2);
+        for (i = 0; i < 6; i++) for (j = 0; j < 4; j++) {
+          var n = Math.floor(rnd() * 4), cx = -w / 2 + (i + 0.5) * w / 6, cy = y0 + j * (h - 0.03) / 4 + 0.03;
+          for (var k = 0; k < n; k++) {
+            b.put(0.2, 0.02 + rnd() * 0.03, 0.26, [C.paper, C.kraft, C.white, T.lt][Math.floor(rnd() * 4)], cx + (rnd() - 0.5) * 0.04, cy + k * 0.045, ZB + 0.17, {ry: (rnd() - 0.5) * 0.3});
+          }
+        }
+        table(b, 0, ZB + 0.42, 2.1, 0.7, 0.86, C.wood, C.woodD);
+        tray(b, -0.7, 0.86, ZB + 0.45, C.steelD); tray(b, -0.7, 0.97, ZB + 0.45, C.steelD);
+        b.put(0.52, 0.03, 0.38, C.white, 0.2, 0.86, ZB + 0.48, {ry: -0.1});
+        for (i = 0; i < 4; i++) b.put(0.44, 0.004, 0.012, T.dk, 0.2, 0.89, ZB + 0.36 + i * 0.07, {ry: -0.1});
+        b.put(0.2, 0.16, 0.2, C.steel, 0.78, 0.86, ZB + 0.45); b.put(0.26, 0.02, 0.26, C.steelD, 0.78, 1.02, ZB + 0.45);
+        sack(b, -0.8, -1.7, 1.0, C.sack); sack(b, -0.42, -1.45, 0.8, 0xa9946c);
+      };
     function inside(rec) {
       if (hall && hall.has(rec)) return hall.origin(rec);
       return {x: rec.x, y: rec.y0 + 0.02, z: rec.z - WALL, free: 0, box: null};
@@ -5910,14 +6272,14 @@
     try { localStorage.setItem(KEY, JSON.stringify(Object.keys(opened).map(Number))); } catch (e) {   }
   }
   var SAY = {
-    en: {wait: 'Window {d} lights up on December {d}.',
-         late: 'Window {d} arrives in the course of December {d}. Come back in a few hours.',
+    en: {wait: 'Door {d} opens on December {d}.',
+         late: 'Door {d} opens in the course of December {d}. Come back in a few hours.',
          read: 'December {d}: {title}',
-         soon: 'December {d}: {title}. The article goes online today, its link will be here.'},
-    fr: {wait: "La fenêtre {d} s'éclaire le {d} décembre.",
-         late: 'La fenêtre {d} arrive dans la journée du {d} décembre. Revenez dans quelques heures.',
+         soon: 'December {d}: {title}. The article is not published yet; its link will be here.'},
+    fr: {wait: "La porte {d} s'ouvre le {d} décembre.",
+         late: "La porte {d} s'ouvre dans la journée du {d} décembre. Revenez dans quelques heures.",
          read: '{d} décembre : {title}',
-         soon: "{d} décembre : {title}. L'article est mis en ligne aujourd'hui, son lien sera ici."}
+         soon: "{d} décembre : {title}. L'article n'est pas encore publié ; son lien sera ici."}
   }[lang];
   function tx(o) { return o ? o[lang] || o.en : ''; }
   function line(k, d, title) { return SAY[k].split('{d}').join(d).replace('{title}', title || ''); }

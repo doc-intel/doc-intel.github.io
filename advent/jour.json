@@ -1,17 +1,17 @@
 {
- "day": 1,
+ "day": 2,
  "last": 24,
  "door": {
-  "en": "Every kind of PDF",
-  "fr": "Tous les PDF"
+  "en": "RAG on Excel",
+  "fr": "Le RAG sur Excel"
  },
  "title": {
-  "en": "PDF Parsing for RAG: Turn Every PDF into a Small Database",
-  "fr": "Parsing des PDF pour le RAG : faire de chaque PDF une petite base de données"
+  "en": "RAG Pipeline for Excel Files: From Sheets to SQL",
+  "fr": "Pipeline RAG pour les fichiers Excel : des feuilles au SQL"
  },
  "teaser": {
-  "en": "A PDF can be a tagged export, a form, a scan or a phone photo, and each kind of page needs its own reader: the structure tree, the text layer, a geometry rule, an OCR engine. Measured on every kind, the cheapest reader that fits comes first, and every block keeps whether its structure was declared, inferred or guessed, because that decides what an answer may claim.",
-  "fr": "Un PDF peut être un export balisé, un formulaire, un scan ou une photo, et chaque sorte de page demande son lecteur : l'arbre de structure, la couche texte, une règle de géométrie, un moteur d'OCR. Mesuré sur chaque sorte, le lecteur le moins cher qui convient passe d'abord, et chaque bloc garde si sa structure a été déclarée, inférée ou devinée, parce que cela décide de ce qu'une réponse peut affirmer."
+  "en": "A workbook is usually several kinds of content in one file, so the first step is to decide what each sheet is. A sheet that is a dataset becomes a typed table that SQL can query. A sheet that people arranged by hand is read as regions, with its headers rebuilt and its formulas kept. \"Where does this number come from\" and \"how much in total\" then stop failing, each for its own reason.",
+  "fr": "Un classeur, c'est le plus souvent plusieurs sortes de contenu dans un seul fichier, donc la première étape est de décider ce qu'est chaque feuille. Une feuille qui est un jeu de données devient une table typée que le SQL interroge. Une feuille arrangée à la main se lit par régions, avec ses en-têtes reconstruits et ses formules gardées. « D'où vient ce chiffre » et « combien au total » cessent alors d'échouer, chacune pour sa raison."
  },
  "article": {
   "key": "J00",
