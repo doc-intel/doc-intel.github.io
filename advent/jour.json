@@ -1,0 +1,16 @@
+{
+ "day": 1,
+ "last": 24,
+ "door": {
+  "en": "Every kind of PDF",
+  "fr": "Tous les PDF"
+ },
+ "title": {
+  "en": "PDF Parsing for RAG: Turn Every PDF into a Small Database",
+  "fr": "Parsing des PDF pour le RAG : faire de chaque PDF une petite base de données"
+ },
+ "teaser": {
+  "en": "A PDF can be a tagged export, a form, a scan or a phone photo, and each kind of page needs its own reader: the structure tree, the text layer, a geometry rule, an OCR engine. Measured on every kind, the cheapest reader that fits comes first, and every block keeps whether its structure was declared, inferred or guessed, because that decides what an answer may claim.",
+  "fr": "Un PDF peut être un export balisé, un formulaire, un scan ou une photo, et chaque sorte de page demande son lecteur : l'arbre de structure, la couche texte, une règle de géométrie, un moteur d'OCR. Mesuré sur chaque sorte, le lecteur le moins cher qui convient passe d'abord, et chaque bloc garde si sa structure a été déclarée, inférée ou devinée, parce que cela décide de ce qu'une réponse peut affirmer."
+ }
+}

@@ -13,7 +13,7 @@
   <div class="wrap">
     <a class="brand" href="index.html">Enterprise Document Intelligence<span class="dot">.</span></a>
     <nav class="nav">
-      <a href="../advent/"><span class="fr">Calendrier</span><span class="en">Calendar</span></a>
+      <a href="../advent/"><span class="fr">Calendrier de l’Avent</span><span class="en">Advent calendar</span></a>
       <a href="articles.html"><span class="fr">Articles</span><span class="en">Articles</span></a>
       <a href="apps.html">Apps</a>
       <a href="cas/index.html"><span class="fr">Études de cas</span><span class="en">Case studies</span></a>
@@ -59,12 +59,12 @@
     <div class="wrap advent-grid">
       <a class="advent-shot" href="../advent/"><img src="../advent/apercu.png" alt="The advent factory at night: four buildings, one per part, each with six numbered windows, around one warehouse" loading="lazy"></a>
       <div>
-        <div class="kicker"><span class="fr">Décembre 2026 · Calendrier de l'Avent</span><span class="en">December 2026 · Advent calendar</span></div>
-        <h2><span class="fr">Une décision d'architecture <em>par jour</em>, du 1er au 24 décembre.</span><span class="en">One architecture decision <em>a day</em>, from 1 to 24 December.</span></h2>
-        <p><span class="fr">Une usine de nuit, quatre bâtiments, une fenêtre qui s'allume chaque matin : le RAG d'entreprise sur les documents que les entreprises ont vraiment.</span><span class="en">A factory at night, four buildings, one window lighting up each morning: enterprise RAG on the documents companies really hold.</span></p>
+        <div class="kicker" id="advent-kicker"><span class="fr">Décembre 2026 · Calendrier de l'Avent</span><span class="en">December 2026 · Advent calendar</span></div>
+        <h2 id="advent-title"><span class="fr">Une décision d'architecture <em>par jour</em>, du 1er au 24 décembre.</span><span class="en">One architecture decision <em>a day</em>, from 1 to 24 December.</span></h2>
+        <p id="advent-teaser"><span class="fr">Une usine de nuit, quatre bâtiments, une fenêtre qui s'allume chaque matin : le RAG d'entreprise sur les documents que les entreprises ont vraiment.</span><span class="en">A factory at night, four buildings, one window lighting up each morning: enterprise RAG on the documents companies really hold.</span></p>
         <p class="advent-status" id="advent-status"><span class="fr">La fenêtre 1 s'allume le 1er décembre.</span><span class="en">Window 1 lights up on 1 December.</span></p>
-        <div class="cta" style="margin-top:0">
-          <a class="btn primary" href="../advent/"><span class="fr">Ouvrir le calendrier</span><span class="en">Open the calendar</span></a>
+        <div class="cta" id="advent-cta" style="margin-top:0">
+          <a class="btn primary" id="advent-open" href="../advent/"><span class="fr">Ouvrir le calendrier</span><span class="en">Open the calendar</span></a>
         </div>
       </div>
     </div>
@@ -126,7 +126,7 @@
   <div class="wrap foot-row">
     <span><span class="fr">Écrit par Angela Shi, Kezhan Shi et Clara Lim.</span><span class="en">Written by Angela Shi, Kezhan Shi and Clara Lim.</span></span>
     <span class="foot-links">
-      <a href="../advent/"><span class="fr">Calendrier</span><span class="en">Calendar</span></a>
+      <a href="../advent/"><span class="fr">Calendrier de l’Avent</span><span class="en">Advent calendar</span></a>
       <a href="articles.html">Articles</a>
       <a href="apps.html">Apps</a>
       <a href="cas/index.html"><span class="fr">Cas</span><span class="en">Cases</span></a>
@@ -138,17 +138,29 @@
 </footer>
 
 <script>
-// The calendar line follows the date: before 1 December, the opening date; from 1 to 24
-// December, today's window; after, the whole calendar. The calendar page itself decides
-// what can be opened (rebuilt each day, nothing of the days ahead in its source).
+// The calendar band follows the calendar: advent/jour.json is written each morning with the campus page
+// (book_advent/publier_l_usine.py) and holds today's window only. Before the 1st it says day 0 and the band
+// keeps its announcement; after the 24th, the whole calendar is open.
 (function () {
-  var el = document.getElementById('advent-status'); if (!el) return;
-  var fr = (document.documentElement.lang || '').indexOf('fr') === 0;
-  var now = new Date(), y = 2026, start = new Date(y, 11, 1), end = new Date(y, 11, 25);
-  if (now < start) return;
-  if (now >= end) { el.textContent = fr ? 'Les vingt-quatre fenêtres sont ouvertes.' : 'All twenty-four windows are open.'; return; }
-  var d = now.getDate();
-  el.textContent = fr ? 'Fenêtre ' + d + ' allumée aujourd’hui.' : 'Window ' + d + ' is lit today.';
+  var status = document.getElementById('advent-status'); if (!status) return;
+  var fr = (document.documentElement.lang || '').indexOf('fr') === 0, L = fr ? 'fr' : 'en';
+  var now = new Date();
+  if (now >= new Date(2026, 11, 25)) { status.textContent = fr ? 'Les vingt-quatre fenêtres sont ouvertes.' : 'All twenty-four windows are open.'; return; }
+  fetch('../advent/jour.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.day) return;
+    var set = function (id, text) { var el = document.getElementById(id); if (el && text) el.textContent = text; };
+    set('advent-kicker', (fr ? 'Calendrier de l’Avent · Fenêtre ' : 'Advent calendar · Window ') + j.day + (fr ? ' sur ' : ' of ') + j.last);
+    set('advent-title', j.title && j.title[L]);
+    set('advent-teaser', j.teaser && j.teaser[L]);
+    set('advent-status', fr ? 'Fenêtre ' + j.day + ' allumée aujourd’hui : ' + j.door[L] + '.' : 'Window ' + j.day + ' is lit today: ' + j.door[L] + '.');
+    set('advent-open', (fr ? 'Ouvrir la fenêtre ' : 'Open window ') + j.day);
+    if (j.url) {
+      var a = document.createElement('a');
+      a.className = 'btn'; a.href = j.url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = fr ? 'Lire l’article du jour' : 'Read today’s article';
+      document.getElementById('advent-cta').appendChild(a);
+    }
+  }).catch(function () {});
 })();
 </script>
 <script src="assets/site.js"></script>
