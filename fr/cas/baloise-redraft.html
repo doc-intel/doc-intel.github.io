@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redraft ou renouvellement ? La brique comparaison teste avant de choisir · Étude de cas</title>
-<meta name="description" content="Deux éditions d'un même contrat habitation à un an d'écart. Un simple test de recouvrement TOC dit si c'est un versioning diff ou un redraft — et sur ce cas, le verdict est net : 6% de recouvrement, redraft, la Strategy B dégénère en Strategy D.">
+<meta name="description" content="Deux éditions d'un même contrat habitation à un an d'écart. Un simple test de recouvrement TOC dit si c'est un versioning diff ou un redraft, et sur ce cas, le verdict est net : 6% de recouvrement, redraft, la Strategy B dégénère en Strategy D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
@@ -16,12 +16,12 @@
 <meta property="og:site_name" content="Enterprise Document Intelligence">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Redraft ou renouvellement ? La brique comparaison teste avant de choisir · Étude de cas">
-<meta property="og:description" content="Deux éditions d'un même contrat habitation à un an d'écart. Un simple test de recouvrement TOC dit si c'est un versioning diff ou un redraft — et sur ce cas, le verdict est net : 6% de recouvrement, redraft, la Strategy B dégénère en Strategy D.">
+<meta property="og:description" content="Deux éditions d'un même contrat habitation à un an d'écart. Un simple test de recouvrement TOC dit si c'est un versioning diff ou un redraft, et sur ce cas, le verdict est net : 6% de recouvrement, redraft, la Strategy B dégénère en Strategy D.">
 <meta property="og:url" content="https://doc-intel.github.io/fr/cas/baloise-redraft.html">
 <meta property="og:image" content="https://doc-intel.github.io/assets/img/electron/electron-pipeline.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Redraft ou renouvellement ? La brique comparaison teste avant de choisir · Étude de cas">
-<meta name="twitter:description" content="Deux éditions d'un même contrat habitation à un an d'écart. Un simple test de recouvrement TOC dit si c'est un versioning diff ou un redraft — et sur ce cas, le verdict est net : 6% de recouvrement, redraft, la Strategy B dégénère en Strategy D.">
+<meta name="twitter:description" content="Deux éditions d'un même contrat habitation à un an d'écart. Un simple test de recouvrement TOC dit si c'est un versioning diff ou un redraft, et sur ce cas, le verdict est net : 6% de recouvrement, redraft, la Strategy B dégénère en Strategy D.">
 <meta name="twitter:image" content="https://doc-intel.github.io/assets/img/electron/electron-pipeline.png">
 <script>(function(){try{var t=localStorage.getItem("edi-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <script src="/assets/mesure.js" defer></script>
@@ -69,7 +69,7 @@
       <p>Ici, deux CGs Bâloise habitation Luxembourg, apparemment sœurs : <code>CG-HOME-LUFR-10-22</code> (oct. 2022, 19 pages) et <code>CG-HOME(2)-LUFR-11-23</code> (nov. 2023, 48 pages). Le « (2) » dans la référence produit du deuxième est un signal fort. Le nombre de pages qui plus que double en est un autre. Est-ce vraiment une paire versioning ?</p>
 
       <h2>Le test à faire avant tout appel LLM</h2>
-      <p>L'Article 12bis §5 donne la règle empirique : quand le recouvrement fuzzy des titres du sommaire tombe sous 20 %, la Strategy B est dégénérée. Lancer un redline mot-à-mot produirait un mur de suppressions à un endroit et un mur d'insertions ailleurs — un audit inexploitable. La brique bascule alors vers Strategy D (diff par découverte), qui cluster les sections par titre + résumé embedding et compare à l'intérieur de chaque cluster.</p>
+      <p>L'Article 12bis §5 donne la règle empirique : quand le recouvrement fuzzy des titres du sommaire tombe sous 20 %, la Strategy B est dégénérée. Lancer un redline mot-à-mot produirait un mur de suppressions à un endroit et un mur d'insertions ailleurs : un audit inexploitable. La brique bascule alors vers Strategy D (diff par découverte), qui cluster les sections par titre + résumé embedding et compare à l'intérieur de chaque cluster.</p>
       <p>Sur ce cas : <b>6 % de recouvrement TOC</b>. Verdict net.</p>
 
       <div class="callout">
@@ -82,7 +82,7 @@
 
       <h2>Ce que ça apprend sur la brique</h2>
       <p>Une brique de comparaison honnête ne se contente pas d'appliquer une stratégie. Elle teste d'abord si la stratégie est applicable, et remonte quand elle ne l'est pas. Le seuil 20 % n'est pas arbitraire : c'est la borne empirique en dessous de laquelle un diff ligne-à-ligne devient illisible pour un humain. La brique le mesure, tranche, écrit la justification dans la trace d'audit, et route vers la bonne stratégie sans dépenser une ligne de prompt.</p>
-      <p><b>Cas frontière pédagogique</b> — cette paire montre exactement le point où la brique bascule d'une stratégie à l'autre, avec le seuil d'Article 12bis §5 mesuré sur du contrat réel du marché luxembourgeois.</p>
+      <p><b>Cas frontière pédagogique</b> : cette paire montre exactement le point où la brique bascule d'une stratégie à l'autre, avec le seuil d'Article 12bis §5 mesuré sur du contrat réel du marché luxembourgeois.</p>
 
       <h2>Livrables</h2>
       <p>Un script Python déterministe (PyMuPDF + <code>difflib</code>, zéro appel LLM, ≈ 30 s sur laptop). Un rapport JSON structuré avec le verdict et l'alignement fuzzy des sections. Un rapport Markdown lisible avec les tableaux matchés / supprimés / ajoutés. Un rapport HTML autonome qui met le verdict et les métriques en évidence.</p>
@@ -91,8 +91,20 @@
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap"><p>Enterprise Document Intelligence · <a href="../index.html">Accueil</a> · <a href="index.html">Études de cas</a></p></div>
+<footer>
+  <div class="wrap foot-row">
+    <span>Écrit par Angela Shi, Kezhan Shi et Clara Lim.</span>
+    <span class="foot-links">
+      <a href="index.html?d=assurance">← Autres cas</a>
+      <a href="../../advent/">Calendrier de l’Avent</a>
+      <a href="../articles.html">Articles</a>
+      <a href="../apps.html">Apps</a>
+      <a href="../cas/index.html">Études de cas</a>
+      <a href="https://medium.com/@angela.shi">Medium</a>
+      <a href="https://github.com/doc-intel/notebooks-vol1">GitHub</a>
+      <a href="https://ko-fi.com/angelashi">Ko-fi</a>
+    </span>
+  </div>
 </footer>
 
 <script src="../../assets/site.js"></script>

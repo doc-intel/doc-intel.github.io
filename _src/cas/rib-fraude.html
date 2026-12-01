@@ -42,22 +42,22 @@
       <p>Un gestionnaire reçoit un RIB pour payer un bénéficiaire. Le document paraît normal. Mais l'IBAN a peut-être été remplacé après coup, pour rediriger le paiement. La page imprimée ne dit rien de cette manipulation : la preuve est dans le fichier, pas dessus.</p>
 
       <h2>L'approche</h2>
-      <p>Le détecteur lit le document lui-même, pas seulement son texte. Il regarde les métadonnées (logiciel producteur, dates de création et de modification, fuseaux horaires) et l'historique de révisions du PDF. Un enregistrement incrémental peut laisser une version antérieure enfouie dans le fichier — ici, le RIB avec son IBAN d'origine. Chaque signal est circonstanciel seul, donc le verdict est gradué : vert quand rien ne ressort, ambre quand l'indice n'est que circonstanciel, rouge quand le document a été démontrablement édité après création avec l'état antérieur toujours à l'intérieur.</p>
+      <p>Le détecteur lit le document lui-même, pas seulement son texte. Il regarde les métadonnées (logiciel producteur, dates de création et de modification, fuseaux horaires) et l'historique de révisions du PDF. Un enregistrement incrémental peut laisser une version antérieure enfouie dans le fichier : ici, le RIB avec son IBAN d'origine. Chaque signal est circonstanciel seul, donc le verdict est gradué : vert quand rien ne ressort, ambre quand l'indice n'est que circonstanciel, rouge quand le document a été démontrablement édité après création avec l'état antérieur toujours à l'intérieur.</p>
 
       <div class="callout">
-        <p>Le fil : une révision enfouie n'est pas une heuristique. Le fichier contient les deux IBAN. On reconstruit celui d'avant retouche et on le lit — la preuve la plus directe d'une redirection de virement.</p>
+        <p>Le fil : une révision enfouie n'est pas une heuristique. Le fichier contient les deux IBAN. On reconstruit celui d'avant retouche et on le lit : la preuve la plus directe d'une redirection de virement.</p>
       </div>
 
       <h2>La méthode, étape par étape</h2>
       <div class="steps">
-        <div class="step"><b>Lire les métadonnées</b><span>Logiciel producteur, dates création vs modification, fuseaux — le premier fil à tirer.</span></div>
+        <div class="step"><b>Lire les métadonnées</b><span>Logiciel producteur, dates création vs modification, fuseaux : le premier fil à tirer.</span></div>
         <div class="step"><b>Inspecter les révisions</b><span>Un enregistrement incrémental laisse une version antérieure enfouie ; la reconstruire donne l'IBAN d'origine.</span></div>
         <div class="step"><b>Graduer le verdict</b><span>Vert (propre), ambre (circonstanciel, à revoir), rouge (édité après création, état antérieur à l'intérieur).</span></div>
         <div class="step"><b>Rester déterministe</b><span>Métadonnées et révisions se lisent dans le fichier, sans modèle ; la réponse est reproductible.</span></div>
       </div>
 
       <h2>Ce que ça montre</h2>
-      <p>La fraude au virement se détecte sans base externe : le RIB trafiqué porte les deux IBAN. La détection commence avant tout modèle de langage — la structure du fichier porte la preuve.</p>
+      <p>La fraude au virement se détecte sans base externe : le RIB trafiqué porte les deux IBAN. La détection commence avant tout modèle de langage : la structure du fichier porte la preuve.</p>
 
       <h2>Livrables</h2>
       <p>Un rapport sur deux RIB synthétiques (authentique, IBAN retapé) avec un verdict gradué et les signaux exacts qui se sont déclenchés. Toutes les pièces sont fabriquées.</p>

@@ -68,19 +68,19 @@
       <p>The detector reads the document itself, not just its text. It looks at the metadata (which software produced it, when it was created versus modified, timezone mismatches), and at the PDF's revision history (an incremental save can leave an earlier, honest version buried inside). Each signal is circumstantial on its own, so the verdict is graded: green when nothing fires, amber when the evidence is only circumstantial and deserves a human review, red when a document was demonstrably edited after creation with the earlier state still inside it.</p>
 
       <div class="callout">
-        <p>The thread: one metadata flag is a reason to look, not an accusation. A red verdict needs a document that was edited after creation with the pre-edit state still recoverable — two independent facts pointing the same way.</p>
+        <p>The thread: one metadata flag is a reason to look, not an accusation. A red verdict needs a document that was edited after creation with the pre-edit state still recoverable: two independent facts pointing the same way.</p>
       </div>
 
       <h2>The method, step by step</h2>
       <div class="steps">
-        <div class="step"><b>Read the metadata</b><span>Producer software, creation vs modification dates, timezone mismatches — the first thread to pull.</span></div>
+        <div class="step"><b>Read the metadata</b><span>Producer software, creation vs modification dates, timezone mismatches: the first thread to pull.</span></div>
         <div class="step"><b>Inspect the revisions</b><span>An incremental save can leave an earlier version buried in the PDF; recovering it is direct proof of an edit.</span></div>
         <div class="step"><b>Grade the verdict</b><span>Green (clean), amber (circumstantial, review), red (edited after creation with the earlier state inside).</span></div>
         <div class="step"><b>Keep it deterministic</b><span>Metadata and revisions are read from the file, no model needed; the answer is reproducible.</span></div>
       </div>
 
       <h2>What it shows</h2>
-      <p>Fraud detection on documents starts before any language model: the file's own structure carries the evidence. A pure arithmetic fraud (a total padded above the line items) is caught by a separate detector that first extracts the line items — a different path to the same kind of red flag.</p>
+      <p>Fraud detection on documents starts before any language model: the file's own structure carries the evidence. A pure arithmetic fraud (a total padded above the line items) is caught by a separate detector that first extracts the line items, a different path to the same kind of red flag.</p>
 
       <h2>Deliverables</h2>
       <p>A report over three synthetic invoices (clean, circumstantial, tampered) with a graded verdict and the exact signals that fired. All fixtures are fabricated.</p>
@@ -97,8 +97,13 @@
     <span>Written by Angela Shi, Kezhan Shi and Clara Lim.</span>
     <span class="foot-links">
       <a href="index.html?d=assurance">← Other cases</a>
+      <a href="../../advent/">Advent calendar</a>
       <a href="../articles.html">Articles</a>
       <a href="../apps.html">Apps</a>
+      <a href="../cas/index.html">Case studies</a>
+      <a href="https://medium.com/@angela.shi">Medium</a>
+      <a href="https://github.com/doc-intel/notebooks-vol1">GitHub</a>
+      <a href="https://ko-fi.com/angelashi">Ko-fi</a>
     </span>
   </div>
 </footer>

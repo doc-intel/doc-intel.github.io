@@ -211,9 +211,37 @@ def localize_cards(html: str, lang: str) -> str:
     return re.sub(r'<a class="card"[^>]*data-item[^>]*>.*?</a>', fix, html, flags=re.S)
 
 
+FOOT_RE = re.compile(r'<span class="foot-links">(.*?)</span>(\s*</div>\s*</footer>)', re.S)
+FOOT = {"fr": ("Calendrier de l’Avent", "Études de cas"), "en": ("Advent calendar", "Case studies")}
+
+
+def one_footer(path: pathlib.Path, text: str) -> str:
+    """Every page ends on the same links, written here rather than by hand in each source (they had drifted
+    apart, 01-12); a case page keeps its own back link to the filtered index in front."""
+    rel = path.relative_to(ROOT).parts
+    if len(rel) < 2 or rel[0] not in FOOT:
+        return text
+    lang, up = rel[0], "../" * (len(rel) - 2)
+    m = FOOT_RE.search(text)
+    if not m:
+        return text
+    back = re.search(r'<a href="[^"]*">←[^<]*</a>', m.group(1))
+    advent, cases = FOOT[lang]
+    links = ([back.group(0)] if back else []) + [
+        '<a href="%s../advent/">%s</a>' % (up, advent),
+        '<a href="%sarticles.html">Articles</a>' % up,
+        '<a href="%sapps.html">Apps</a>' % up,
+        '<a href="%scas/index.html">%s</a>' % (up, cases),
+        '<a href="https://medium.com/@angela.shi">Medium</a>',
+        '<a href="https://github.com/doc-intel/notebooks-vol1">GitHub</a>',
+        '<a href="https://ko-fi.com/angelashi">Ko-fi</a>']
+    block = '<span class="foot-links">\n      ' + "\n      ".join(links) + "\n    </span>" + m.group(2)
+    return text[:m.start()] + block + text[m.end():]
+
+
 def write(path: pathlib.Path, text: str):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+    path.write_text(one_footer(path, text), encoding="utf-8")
 
 
 def build_top(rel: str, lang: str):
