@@ -149,9 +149,11 @@
   fetch('../advent/jour.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j || !j.day) return;
     var set = function (id, text) { var el = document.getElementById(id); if (el && text) el.textContent = text; };
-    set('advent-kicker', (fr ? 'Calendrier de l’Avent · Fenêtre ' : 'Advent calendar · Window ') + j.day + (fr ? ' sur ' : ' of ') + j.last);
-    // the published article leads (its real title and link); the planned words of the day only when none is out
-    var art = j.article;
+    // the published article leads (its real title and link); the planned words of the day only when none is out.
+    // J00 is the announcement of the month (the author, 01-12: « mettre annonce J00 »), not a window.
+    var art = j.article, announce = art && art.key === 'J00';
+    set('advent-kicker', announce ? (fr ? 'Calendrier de l’Avent · Annonce' : 'Advent calendar · Announcement')
+      : (fr ? 'Calendrier de l’Avent · Fenêtre ' : 'Advent calendar · Window ') + j.day + (fr ? ' sur ' : ' of ') + j.last);
     set('advent-title', art ? art.title : (j.title && j.title[L]));
     set('advent-teaser', art ? (art.teaser[L] || art.teaser.en) : (j.teaser && j.teaser[L]));
     set('advent-status', fr ? 'Fenêtre ' + j.day + ' allumée aujourd’hui : ' + j.door[L] + '.' : 'Window ' + j.day + ' is lit today: ' + j.door[L] + '.');
@@ -160,7 +162,8 @@
     if (url) {
       var a = document.createElement('a');
       a.className = 'btn ghost'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = (fr ? 'Lire l’article sur ' : 'Read the article on ') + ((art && art.platform) || j.platform || 'TDS');
+      a.textContent = announce ? (fr ? 'Lire l’annonce' : 'Read the announcement')
+        : (fr ? 'Lire l’article sur ' : 'Read the article on ') + ((art && art.platform) || j.platform || 'TDS');
       document.getElementById('advent-cta').appendChild(a);
     }
   }).catch(function () {});
