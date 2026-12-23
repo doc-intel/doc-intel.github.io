@@ -1,17 +1,17 @@
 {
- "day": 2,
+ "day": 24,
  "last": 24,
  "door": {
-  "en": "RAG on Excel",
-  "fr": "Le RAG sur Excel"
+  "en": "Four layers, one page",
+  "fr": "Quatre couches, une page"
  },
  "title": {
-  "en": "RAG Pipeline for Excel Files: From Sheets to SQL",
-  "fr": "Pipeline RAG pour les fichiers Excel : des feuilles au SQL"
+  "en": "Enterprise Document AI Architecture on One Page",
+  "fr": "L'architecture d'une IA documentaire d'entreprise sur une page"
  },
  "teaser": {
-  "en": "A workbook is usually several kinds of content in one file, so the first step is to decide what each sheet is. A sheet that is a dataset becomes a typed table that SQL can query. A sheet that people arranged by hand is read as regions, with its headers rebuilt and its formulas kept. \"Where does this number come from\" and \"how much in total\" then stop failing, each for its own reason.",
-  "fr": "Un classeur, c'est le plus souvent plusieurs sortes de contenu dans un seul fichier, donc la première étape est de décider ce qu'est chaque feuille. Une feuille qui est un jeu de données devient une table typée que le SQL interroge. Une feuille arrangée à la main se lit par régions, avec ses en-têtes reconstruits et ses formules gardées. « D'où vient ce chiffre » et « combien au total » cessent alors d'échouer, chacune pour sa raison."
+  "en": "The architecture of a document AI system fits on one page when the page follows one case through four layers: reading documents, finding the fact, controlling the run, and placing AI inside the process. For each layer the page answers three things: what it does on this case, where its answer lives, and what checks it. Filled on a case that ran, the page shows the decisions that a diagram leaves out.",
+  "fr": "L'architecture d'un système d'IA documentaire tient sur une page quand la page suit un dossier à travers quatre couches : lire les documents, trouver le fait, contrôler l'exécution, et placer l'IA dans le processus. Pour chaque couche, la page répond à trois choses : ce qu'elle fait sur ce dossier, où vit sa réponse, et ce qui la contrôle. Remplie sur un dossier qui a tourné, la page en dit plus qu'un schéma."
  },
  "article": {
   "key": "J00",
